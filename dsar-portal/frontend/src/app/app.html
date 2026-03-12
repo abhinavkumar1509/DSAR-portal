@@ -1,0 +1,15 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+  <span class="navbar-brand fw-bold">DSAR Portal</span>
+
+  <div class="navbar-nav ms-auto" *ngIf="auth.isLoggedIn()">
+    <a class="nav-link" routerLink="/create-request" *ngIf="auth.getRole() === 'USER'">Create Request</a>
+    <a class="nav-link" routerLink="/customer-requests" *ngIf="auth.getRole() === 'USER'">My Requests</a>
+    <a class="nav-link" routerLink="/admin" *ngIf="auth.getRole() === 'ADMIN'">Admin</a>
+    <a class="nav-link" routerLink="/audit-logs" *ngIf="auth.getRole() === 'ADMIN'">Audit Logs</a>
+    <button class="btn btn-outline-light btn-sm ms-3" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>

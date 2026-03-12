@@ -1,0 +1,38 @@
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h3 class="mb-0">Create DSAR Request</h3>
+  </div>
+
+  <div class="card-body">
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+    <form (ngSubmit)="submitRequest()">
+      <div class="mb-3">
+        <label class="form-label">Customer Name</label>
+        <input class="form-control" [(ngModel)]="request.customerName" name="customerName" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" [(ngModel)]="request.email" name="email" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Request Type</label>
+        <select class="form-select" [(ngModel)]="request.requestType" name="requestType">
+          <option value="ACCESS">ACCESS</option>
+          <option value="DELETE">DELETE</option>
+          <option value="CORRECT">CORRECT</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" rows="4" [(ngModel)]="request.description" name="description" required></textarea>
+      </div>
+
+      <button class="btn btn-primary">Submit Request</button>
+    </form>
+  </div>
+</div>

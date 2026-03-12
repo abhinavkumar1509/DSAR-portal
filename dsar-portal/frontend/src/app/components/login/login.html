@@ -1,0 +1,32 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h3 class="mb-0">Login</h3>
+      </div>
+
+      <div class="card-body">
+        <div *ngIf="errorMessage" class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input class="form-control" [(ngModel)]="username" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" [(ngModel)]="password" />
+        </div>
+
+        <button class="btn btn-primary w-100" (click)="login()">Login</button>
+
+        <div class="mt-3 text-muted">
+          User: <b>user / user123</b><br />
+          Admin: <b>admin / admin123</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
